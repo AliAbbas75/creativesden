@@ -8,7 +8,7 @@ export const site = {
   brandLead: 'Creatives',
   brandAccent: 'Den',
   fullName: 'Creatives Den',
-  email: 'hello@creativesden.com',
+  email: 'contact@creativesden.com',
   phone: '(555) 019-2044',
   phoneHref: 'tel:+15550192044',
   // Used to build canonical URLs. Set this to your live domain before deploying.
