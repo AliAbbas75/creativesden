@@ -44,7 +44,7 @@ Projects render a hatched placeholder until you give them an `image`. Drop the f
 import novaFitness from '../assets/projects/nova-fitness.jpg';
 
 export const projects = [
-  { name: 'Nova Fitness', tags: ['Web Design', 'SEO'], loc: 'US', image: novaFitness },
+  { name: 'Nova Fitness', tags: ['Local SEO', 'Web Development'], loc: 'US', image: novaFitness },
   // ...
 ];
 ```

@@ -5,12 +5,12 @@
 
 export const homePage = {
   seo: {
-    title: 'Creatives Den — Digital Marketing & Web Development Agency',
+    title: 'Creatives Den — SEO, Web Development & Digital Marketing Agency',
     description:
-      'We build brands that refuse to blend in — strategy, design, and growth, all under one roof.',
+      'Local SEO, web development, social media, and content — we build brands that refuse to blend in. Strategy, design, and growth, all under one roof.',
   },
   hero: {
-    eyebrow: 'Digital Marketing & Web Development Agency',
+    eyebrow: 'SEO, Web Development & Digital Marketing Agency',
     // Rendered as separate lines in the oversized display heading.
     titleLines: ['CREATIVES', 'DEN'],
     intro: 'We build brands that refuse to blend in — strategy, design, and growth, all under one roof.',
