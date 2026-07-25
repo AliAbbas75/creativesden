@@ -1,0 +1,2 @@
+# Netlify / Cloudflare Pages SPA fallback so deep links like /work survive a refresh.
+/*    /index.html   200

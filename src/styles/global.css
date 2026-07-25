@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+/* --------------------------------------------------------------------------
+   Design tokens — the whole visual identity lives here.
+   Change a value below and it propagates to every component.
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Palette */
+  --color-ink: #141414; /* page background */
+  --color-surface: #1f1f1f; /* cards, panels, inputs */
+  --color-surface-alt: #232323; /* image placeholders */
+  --color-cream: #f2f2f2; /* primary text */
+  --color-accent: #ffb400; /* brand yellow */
+  --color-accent-hover: #ffcb4d;
+
+  /* Typography */
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Fluid heading scale */
+  --text-hero: clamp(3rem, 9vw, 7.75rem);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.03em;
+
+  --text-page-title: clamp(2.25rem, 5vw, 3.75rem);
+  --text-page-title--line-height: 1.05;
+  --text-page-title--letter-spacing: -0.02em;
+
+  --text-page-title-sm: clamp(2rem, 4.5vw, 3.25rem);
+  --text-page-title-sm--line-height: 1.08;
+  --text-page-title-sm--letter-spacing: -0.02em;
+
+  --text-section: clamp(1.75rem, 4vw, 2.75rem);
+  --text-section--line-height: 1.12;
+  --text-section--letter-spacing: -0.02em;
+
+  /* Breakpoint at which the hamburger swaps for the full nav.
+     Matches the 860px threshold used by the original wireframe. */
+  --breakpoint-menu: 860px;
+
+  /* Animations */
+  --animate-marquee: marquee 24s linear infinite;
+  --animate-fade-in: fade-in 0.25s ease both;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: --alpha(var(--color-cream) / 35%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Custom utilities — the diagonal hatch placeholders from the wireframe.
+   Swap these for real imagery and the utilities become unused.
+   -------------------------------------------------------------------------- */
+@utility texture-panel {
+  background-color: var(--color-surface-alt);
+  background-image: repeating-linear-gradient(
+    135deg,
+    --alpha(var(--color-accent) / 8%) 0px,
+    --alpha(var(--color-accent) / 8%) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}
+
+@utility texture-avatar {
+  background-color: var(--color-surface-alt);
+  background-image: repeating-linear-gradient(
+    135deg,
+    --alpha(var(--color-accent) / 10%) 0px,
+    --alpha(var(--color-accent) / 10%) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+}
+
+/* Horizontal page rhythm. The wireframe used a flat 48px, which is cramped
+   on small screens, so it steps down on mobile. */
+@utility px-page {
+  padding-inline: --spacing(6);
+
+  @media (width >= 40rem) {
+    padding-inline: --spacing(8);
+  }
+
+  @media (width >= theme(--breakpoint-menu)) {
+    padding-inline: --spacing(12);
+  }
+}
