@@ -45,7 +45,7 @@ export const servicesPage = {
     eyebrow: 'Services',
     title: 'Six disciplines. One obsession: growth.',
     intro:
-      "We don't do vanity metrics. Every service is built to move a number that matters to your business.",
+      "We help businesses build a digital presence that actually performs. As a full-service digital agency, we bring together SEO, web development, social media marketing, content, and dedicated call support, so every part of your growth strategy works as one, not in pieces.",
   },
   cta: {
     eyebrow: "Let's Talk",

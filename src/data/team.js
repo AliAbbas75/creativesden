@@ -10,7 +10,6 @@ import meerKaleem from '../assets/team/meer-kaleem.jpg';
 import aliAbbas from '../assets/team/ali-abbas.jpg';
 import hamza from '../assets/team/hamza.jpg';
 import saleem from '../assets/team/saleem.jpg';
-import abdurRehmanKhalid from '../assets/team/abdur-rehman-khalid.jpg';
 
 export const team = [
   {
