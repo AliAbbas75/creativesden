@@ -41,11 +41,4 @@ export const team = [
     image: saleem,
     imagePosition: '25% 22%',
   },
-  {
-    name: 'Abdur Rehman Khalid',
-    role: 'Full Stack Engineer',
-    initials: 'AK',
-    image: abdurRehmanKhalid,
-    imagePosition: '50% 38%',
-  },
 ];
