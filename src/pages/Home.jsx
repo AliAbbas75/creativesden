@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Seo from '../components/layout/Seo';
 import Button from '../components/ui/Button';
 import Eyebrow from '../components/ui/Eyebrow';
@@ -6,23 +7,26 @@ import ProjectCard from '../components/ui/ProjectCard';
 import Section from '../components/ui/Section';
 import SectionHeading from '../components/ui/SectionHeading';
 import TeamCard from '../components/ui/TeamCard';
+import WorkFilters, { ALL_FILTER } from '../components/ui/WorkFilters';
 import { homePage } from '../data/pages';
 import { clients, tools } from '../data/marquees';
-import { projects } from '../data/projects';
+import { projects, projectTags } from '../data/projects';
 import { team } from '../data/team';
 
 const { seo, hero, clients: clientsCopy, work, team: teamCopy, toolkit } = homePage;
 
 export default function Home() {
-  const featuredProjects = projects.slice(0, work.limit);
+  const [activeTag, setActiveTag] = useState(ALL_FILTER);
+
+  const featuredProjects = (
+    activeTag === ALL_FILTER ? projects : projects.filter((project) => project.tags.includes(activeTag))
+  ).slice(0, work.limit);
 
   return (
     <>
       <Seo title={seo.title} description={seo.description} />
 
       <Section className="flex min-h-[82vh] flex-col justify-center border-b border-cream/8 py-15">
-        <Eyebrow className="mb-6">{hero.eyebrow}</Eyebrow>
-
         <h1 className="m-0 mb-7 font-display text-hero font-black">
           {hero.titleLines.map((line) => (
             <span key={line} className="block">
@@ -49,7 +53,9 @@ export default function Home() {
       </section>
 
       <Section className="py-27">
-        <SectionHeading eyebrow={work.eyebrow} title={work.title} className="mb-12 max-w-[640px]" />
+        <SectionHeading eyebrow={work.eyebrow} title={work.title} className="mb-10 max-w-[640px]" />
+
+        <WorkFilters tags={projectTags} active={activeTag} onChange={setActiveTag} className="mb-10" />
 
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-7 p-0">
           {featuredProjects.map((project) => (

@@ -7,6 +7,8 @@ dist-ssr/
 
 # Claude Design wireframe export — kept locally for reference, not part of the app
 wireframe/
+mockups/
+team_members/
 
 # logs
 logs/

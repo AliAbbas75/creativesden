@@ -9,8 +9,8 @@ export const site = {
   brandAccent: 'Den',
   fullName: 'Creatives Den',
   email: 'contact@creativesden.com',
-  phone: '(555) 019-2044',
-  phoneHref: 'tel:+15550192044',
+  phone: '+44 7384 775596',
+  phoneHref: 'tel:+447384775596',
   // Used to build canonical URLs. Set this to your live domain before deploying.
   url: 'https://creativesden.com',
 };
@@ -27,9 +27,8 @@ export const ctaLabel = 'Get In Touch';
 
 /** `short` is the two-character label drawn inside the circular icon buttons. */
 export const socialLinks = [
-  { label: 'Instagram', short: 'IG', href: 'https://www.instagram.com/' },
-  { label: 'LinkedIn', short: 'in', href: 'https://www.linkedin.com/' },
-  { label: 'X', short: 'X', href: 'https://x.com/' },
+  { label: 'LinkedIn', short: 'in', href: 'https://www.linkedin.com/company/creatives-den/' },
+  { label: 'Instagram', short: 'IG', href: 'https://www.instagram.com/creatives_den/' },
 ];
 
 export const footer = {

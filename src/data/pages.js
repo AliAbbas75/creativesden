@@ -10,10 +10,9 @@ export const homePage = {
       'Local SEO, web development, social media, and content — we build brands that refuse to blend in. Strategy, design, and growth, all under one roof.',
   },
   hero: {
-    eyebrow: 'SEO, Web Development & Digital Marketing Agency',
     // Rendered as separate lines in the oversized display heading.
     titleLines: ['CREATIVES', 'DEN'],
-    intro: 'We build brands that refuse to blend in — strategy, design, and growth, all under one roof.',
+    intro: 'Plan. Launch. Scale',
   },
   clients: {
     // Not rendered — describes the client marquee for screen readers.
@@ -21,14 +20,14 @@ export const homePage = {
   },
   work: {
     eyebrow: 'Latest Work',
-    title: 'Selected projects that moved the needle.',
+    title: 'Real projects. Real results.',
     linkLabel: 'More projects',
     // How many projects from projects.js to feature on the home page.
     limit: 8,
   },
   team: {
     eyebrow: 'Team',
-    title: 'The people behind the work.',
+    title: 'Meet the team',
   },
   toolkit: {
     eyebrow: 'Our Toolkit',

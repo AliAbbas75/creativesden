@@ -6,4 +6,24 @@
 
 export const clients = ['NOVA', 'FERRA', 'BOLTEK', 'ARCLINE', 'PULSE', 'NORTHBND', 'GLASSWORK', 'VANTAGE'];
 
-export const tools = ['Figma', 'Webflow', 'Google Ads', 'Meta Ads', 'HubSpot', 'Mailchimp', 'Semrush', 'Shopify'];
+export const tools = [
+  'Webflow',
+  'WordPress',
+  'Figma',
+  'Shopify',
+  'Semrush',
+  'Ahrefs',
+  'Google Search Console',
+  'Google Analytics',
+  'Meta Ads Manager',
+  'Google Ads',
+  'Later / Buffer',
+  'Canva',
+  'HubSpot',
+  'Mailchimp',
+  'Grammarly',
+  'Surfer SEO',
+  'RingCentral',
+  'Aircall',
+  'Zendesk',
+];

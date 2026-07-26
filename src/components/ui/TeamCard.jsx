@@ -1,15 +1,25 @@
-/** Team member card — avatar initials, name, role, optional LinkedIn badge. */
+/** Team member card — avatar photo (or initials fallback), name, role, optional LinkedIn badge. */
 export default function TeamCard({ member }) {
-  const { name, role, initials, linkedin } = member;
+  const { name, role, initials, image, imagePosition, linkedin } = member;
 
   return (
     <article className="flex flex-col gap-4 rounded border border-cream/8 bg-surface p-7">
-      <div
-        aria-hidden="true"
-        className="texture-avatar flex h-22 w-22 items-center justify-center rounded-full font-display text-[22px] font-extrabold text-accent"
-      >
-        {initials}
-      </div>
+      {image ? (
+        <img
+          src={image}
+          alt={name}
+          loading="lazy"
+          className="h-22 w-22 rounded-full object-cover"
+          style={{ objectPosition: imagePosition ?? 'center' }}
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="texture-avatar flex h-22 w-22 items-center justify-center rounded-full font-display text-[22px] font-extrabold text-accent"
+        >
+          {initials}
+        </div>
+      )}
 
       <div>
         <h3 className="m-0 mb-1 font-display text-lg font-bold">{name}</h3>
