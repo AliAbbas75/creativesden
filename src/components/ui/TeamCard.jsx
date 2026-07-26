@@ -1,42 +1,42 @@
-/** Team member card — avatar photo (or initials fallback), name, role, optional LinkedIn badge. */
+/** Team member card — full-bleed photo with name/role/LinkedIn overlaid at the bottom. */
 export default function TeamCard({ member }) {
   const { name, role, initials, image, imagePosition, linkedin } = member;
 
   return (
-    <article className="flex flex-col gap-4 rounded border border-cream/8 bg-surface p-7">
+    <article className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-cream/8 bg-surface">
       {image ? (
         <img
           src={image}
           alt={name}
           loading="lazy"
-          className="h-22 w-22 rounded-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: imagePosition ?? 'center' }}
         />
       ) : (
         <div
           aria-hidden="true"
-          className="texture-avatar flex h-22 w-22 items-center justify-center rounded-full font-display text-[22px] font-extrabold text-accent"
+          className="texture-avatar absolute inset-0 flex items-center justify-center font-display text-5xl font-extrabold text-accent"
         >
           {initials}
         </div>
       )}
 
-      <div>
-        <h3 className="m-0 mb-1 font-display text-lg font-bold">{name}</h3>
-        <p className="m-0 text-sm text-cream/55">{role}</p>
-      </div>
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/75 to-transparent p-6 pt-20">
+        <h3 className="m-0 mb-1 font-display text-xl font-bold">{name}</h3>
+        <p className="m-0 mb-4 text-sm text-cream/60">{role}</p>
 
-      {linkedin && (
-        <a
-          href={linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${name} on LinkedIn`}
-          className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-cream/20 font-display text-xs font-bold text-cream transition-colors hover:border-accent hover:text-accent"
-        >
-          <span aria-hidden="true">in</span>
-        </a>
-      )}
+        {linkedin && (
+          <a
+            href={linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} on LinkedIn`}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-cream/20 font-display text-xs font-bold text-cream transition-colors hover:border-accent hover:text-accent"
+          >
+            <span aria-hidden="true">in</span>
+          </a>
+        )}
+      </div>
     </article>
   );
 }

@@ -1,26 +1,20 @@
-import { useState } from 'react';
 import Seo from '../components/layout/Seo';
 import Button from '../components/ui/Button';
 import Eyebrow from '../components/ui/Eyebrow';
 import Marquee from '../components/ui/Marquee';
-import ProjectCard from '../components/ui/ProjectCard';
+import ProjectShowcaseCard from '../components/ui/ProjectShowcaseCard';
 import Section from '../components/ui/Section';
 import SectionHeading from '../components/ui/SectionHeading';
 import TeamCard from '../components/ui/TeamCard';
-import WorkFilters, { ALL_FILTER } from '../components/ui/WorkFilters';
 import { homePage } from '../data/pages';
 import { clients, tools } from '../data/marquees';
-import { projects, projectTags } from '../data/projects';
+import { projects } from '../data/projects';
 import { team } from '../data/team';
 
 const { seo, hero, clients: clientsCopy, work, team: teamCopy, toolkit } = homePage;
 
 export default function Home() {
-  const [activeTag, setActiveTag] = useState(ALL_FILTER);
-
-  const featuredProjects = (
-    activeTag === ALL_FILTER ? projects : projects.filter((project) => project.tags.includes(activeTag))
-  ).slice(0, work.limit);
+  const featuredProjects = projects.slice(0, work.limit);
 
   return (
     <>
@@ -53,14 +47,12 @@ export default function Home() {
       </section>
 
       <Section className="py-27">
-        <SectionHeading eyebrow={work.eyebrow} title={work.title} className="mb-10 max-w-[640px]" />
+        <SectionHeading eyebrow={work.eyebrow} title={work.title} className="mb-12 max-w-[640px]" />
 
-        <WorkFilters tags={projectTags} active={activeTag} onChange={setActiveTag} className="mb-10" />
-
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-7 p-0">
+        <ul className="m-0 flex list-none flex-col gap-8 p-0">
           {featuredProjects.map((project) => (
             <li key={project.name}>
-              <ProjectCard project={project} />
+              <ProjectShowcaseCard project={project} />
             </li>
           ))}
         </ul>
@@ -75,7 +67,7 @@ export default function Home() {
       <Section className="pb-30">
         <SectionHeading eyebrow={teamCopy.eyebrow} title={teamCopy.title} className="mb-12" />
 
-        <ul className="m-0 grid max-w-[600px] list-none grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-7 p-0">
+        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-7 p-0">
           {team.map((member) => (
             <li key={member.name}>
               <TeamCard member={member} />

@@ -39,7 +39,7 @@ export const team = [
     role: 'SEO Manager',
     initials: 'S',
     image: saleem,
-    imagePosition: '38% 30%',
+    imagePosition: '25% 22%',
   },
   {
     name: 'Abdur Rehman Khalid',
